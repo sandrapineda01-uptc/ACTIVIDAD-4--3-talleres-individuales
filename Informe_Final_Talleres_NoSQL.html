@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe Final - Talleres NoSQL y Ciencia de Datos</title>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #00695c;
+            --accent: #e65100;
+            --bg: #f4f6f9;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+            --border: #e0e6ed;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 1050px;
+            margin: 30px auto;
+            background: var(--card-bg);
+            padding: 45px 55px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+        header {
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        header h1 {
+            color: var(--primary);
+            margin: 0 0 10px 0;
+            font-size: 2.1em;
+        }
+        .subtitle {
+            color: #546e7a;
+            font-size: 1.1em;
+            margin: 0;
+        }
+        .meta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: #eef2f7;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.92em;
+        }
+        .meta-bar span strong {
+            color: var(--primary);
+        }
+        h2 {
+            color: var(--primary);
+            border-left: 5px solid var(--secondary);
+            padding-left: 14px;
+            margin-top: 38px;
+            font-size: 1.5em;
+        }
+        h3 {
+            color: var(--secondary);
+            margin-top: 22px;
+            font-size: 1.18em;
+        }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+        .kpi-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #eef2f7 100%);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 18px;
+            text-align: center;
+        }
+        .kpi-card .number {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--primary);
+            display: block;
+        }
+        .kpi-card .label {
+            font-size: 0.9em;
+            color: #607d8b;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background-color: #f9fbfd;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.82em;
+            font-weight: 600;
+        }
+        .badge-green { background: #e0f2f1; color: #00695c; }
+        .badge-blue { background: #e8eaf6; color: #1a237e; }
+        .badge-orange { background: #fff3e0; color: #e65100; }
+        .callout {
+            background-color: #f1f8e9;
+            border-left: 4px solid #558b2f;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+        code {
+            background: #eceff1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9em;
+            color: #c62828;
+        }
+        footer {
+            margin-top: 45px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: #78909c;
+            font-size: 0.9em;
+        }
+        @media print {
+            body { background: white; }
+            .container { box-shadow: none; margin: 0; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Informe Final Consolidado: Talleres NoSQL y Ciencia de Datos</h1>
+            <p class="subtitle">Arquitectura de Consultas en MongoDB Atlas, Machine Learning No Supervisado, Modelado Predictivo y Despliegue DSS</p>
+            <div class="meta-bar">
+                <span><strong>Base de Datos:</strong> ecommerce_taller (MongoDB Atlas)</span>
+                <span><strong>Colecciones:</strong> clientes, ordenes, productos</span>
+                <span><strong>Stack Tecnológico:</strong> MongoDB, Python, Scikit-Learn, Streamlit</span>
+            </div>
+        </header>
+
+        <section>
+            <h2>1. Resumen Ejecutivo</h2>
+            <p>
+                El presente informe consolida los resultados técnicos y analíticos obtenidos tras el desarrollo integral de los tres talleres prácticos sobre el ecosistema de datos de comercio electrónico (<code>ecommerce_taller</code>). El flujo de trabajo abarcó desde la extracción y analítica avanzada directamente en el motor documental <strong>MongoDB Atlas</strong>, pasando por el descubrimiento de segmentos y detección de anomalías mediante <strong>Aprendizaje No Supervisado</strong>, hasta la construcción de un modelo de <strong>Aprendizaje Supervisado</strong> desplegado en aplicaciones interactivas web con <strong>Streamlit</strong>.
+            </p>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <span class="number">40</span>
+                    <span class="label">Consultas NoSQL y Pipelines Ejecutados</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="number">1,500</span>
+                    <span class="label">Órdenes Procesadas en ML</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="number">4 Clústeres</span>
+                    <span class="label">Segmentación K-Means + 5% Anomalías</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="number">2 Apps Web</span>
+                    <span class="label">Despliegues Interactivos en Streamlit</span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Taller 1: Consultas Progresivas y Analítica en MongoDB</h2>
+            <p><strong>Archivo desarrollado:</strong> <code>taller_consultas.mongodb.js</code></p>
+            <p>Se implementaron y validaron 40 consultas estructuradas en cuatro niveles de complejidad sobre las colecciones <code>clientes</code>, <code>ordenes</code> y <code>productos</code>:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nivel</th>
+                        <th>Rango</th>
+                        <th>Operadores y Técnicas Aplicadas</th>
+                        <th>Aplicación de Negocio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-green">Nivel 1: Bajo</span></td>
+                        <td>Consultas 1 – 10</td>
+                        <td><code>find</code>, proyecciones, <code>$lte</code>, <code>$in</code>, <em>Dot Notation</em>, <code>$regex</code>, <code>sort</code>, <code>limit</code>.</td>
+                        <td>Control de stock crítico, auditoría de nulos, filtros geográficos y tiempos máximos de entrega.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-blue">Nivel 2: Medio</span></td>
+                        <td>Consultas 11 – 20</td>
+                        <td><code>ISODate</code>, <code>$size</code>, <code>$elemMatch</code>, <code>aggregate</code>, <code>$unwind</code>, <code>$cond</code>, <code>$year</code>.</td>
+                        <td>Ventas trimestrales, desempeño por canal/estado, top 10 productos vendidos y calidad de reseñas.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-orange">Nivel 3: Alto</span></td>
+                        <td>Consultas 21 – 30</td>
+                        <td><code>$lookup</code>, <code>$replaceOne</code>, <code>$toDouble</code>, Left Anti-Join, <code>$dateToString</code>, <code>$facet</code>.</td>
+                        <td>Limpieza de precios string, Pareto VIP, productos sin rotación, estacionalidad y tasa de cancelación.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-orange">Nivel 4: Muy Alto</span></td>
+                        <td>Consultas 31 – 40</td>
+                        <td><code>$setWindowFields</code>, <code>$denseRank</code>, <code>$shift</code>, <code>$dateDiff</code>, <code>$reduce</code>, Z-Score.</td>
+                        <td>Acumulados móviles, segmentación RFM, cohortes de retención, <em>Market Basket</em> y tabla ABT para ML.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>3. Taller 2: Machine Learning No Supervisado y Sistema DSS</h2>
+            <p><strong>Archivos desarrollados:</strong> <code>Taller_ML_no_supervisado..ipynb</code>, <code>modelo_no_supervisado.joblib</code>, <code>dss_no_supervisado.py</code></p>
+            <ul>
+                <li><strong>Ingeniería de Características:</strong> Extracción de <code>total_orden</code>, <code>tiempo_entrega_dias</code>, <code>cantidad_items</code> (longitud de arreglo), <code>mes_orden</code> y <code>tiene_resena</code>, imputando nulos con la mediana y escalando mediante <code>RobustScaler</code> para mitigar el impacto de valores extremos.</li>
+                <li><strong>Segmentación (K-Means):</strong> Validación mediante el Método del Codo y Puntaje de Silueta, consolidando <strong>k = 4 segmentos operativos</strong> proyectados en 2D con <code>PCA</code>.</li>
+                <li><strong>Detección de Anomalías (Isolation Forest):</strong> Configuración con <code>contamination=0.05</code> para aislar el 5% de órdenes atípicas y generar explicaciones automáticas basadas en puntaje Z.</li>
+                <li><strong>Sistema de Soporte a Decisiones (DSS):</strong> Aplicación web en Streamlit con 4 módulos interactivos: Mapa PCA, Motor de Estrategia Prescriptiva, Auditoría de Anomalías y Clasificador en Tiempo Real.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>4. Taller 3: Modelado Supervisado, Normalización y Despliegue</h2>
+            <p><strong>Archivos desarrollados:</strong> <code>Taller_nosql.ipynb</code>, <code>modelo_taller.joblib</code>, <code>app.py</code></p>
+            <ul>
+                <li><strong>Saneamiento y Normalización Categórica:</strong> Se identificaron inconsistencias de escritura en la base de datos (<code>pse</code> vs <code>PSE</code>; <code>tarjeta_crédito</code>, <code>TC</code> vs <code>Tarjeta</code>). Se implementó limpieza con <code>.str.strip().str.lower()</code> y mapeo unificado antes de aplicar <code>pd.get_dummies()</code>, eliminando columnas redundantes en el modelo y en la interfaz de usuario.</li>
+                <li><strong>Entrenamiento y Comparación de Modelos:</strong> Evaluación comparativa de <em>Random Forest</em>, <em>Logistic Regression</em>, <em>Random Forest Tuned</em> (con balanceo de clases) y <em>Gradient Boosting Classifier</em> mediante <em>Accuracy</em>, <em>F1-Score Weighted</em> y matrices de confusión.</li>
+                <li><strong>Despliegue Predictivo (<code>app.py</code>):</strong> Interfaz web en Streamlit conectada al artefacto <code>modelo_taller.joblib</code> que recibe las variables de la orden, aplica el <code>StandardScaler</code> entrenado y devuelve tanto el estado predicho como la distribución porcentual de probabilidades (<code>predict_proba</code>).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>5. Conclusiones y Recomendaciones</h2>
+            <div class="callout">
+                <strong>Hallazgos Clave del Proyecto:</strong>
+                <ul>
+                    <li><strong>Gobernanza de Datos en NoSQL:</strong> La flexibilidad de esquema en MongoDB exige reglas estrictas de normalización previa (tipos de moneda y estandarización de categorías de pago) antes de alimentar algoritmos de Machine Learning.</li>
+                    <li><strong>Arquitectura Desacoplada:</strong> Serializar los transformadores (<code>RobustScaler</code> / <code>StandardScaler</code>), medianas de imputación y orden exacto de columnas junto con los modelos en archivos <code>.joblib</code> garantiza consistencia absoluta entre entrenamiento y producción.</li>
+                    <li><strong>Valor Analítico Integral:</strong> La combinación de agregaciones en servidor (MongoDB) con modelos supervisados y no supervisados en Streamlit permite pasar de la consulta histórica a la acción prescriptiva en tiempo real.</li>
+                </ul>
+            </div>
+        </section>
+
+        <footer>
+            Documento técnico generado como síntesis de entrega — Especialización en Ciencia de Datos e Inteligencia Artificial (2026)
+        </footer>
+    </div>
+</body>
+</html>
